@@ -177,3 +177,8 @@ h1 code::after {
 html.dark .resume-biography .group .rounded-full.bg-white {
   background-color: #ffffff !important;
 }
+
+/* Publication section titles in dark mode */
+html.dark article .max-w-prose.grid > .font-bold.text-2xl {
+  color: #ffffff !important;
+}
