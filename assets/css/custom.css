@@ -178,7 +178,9 @@ html.dark .resume-biography .group .rounded-full.bg-white {
   background-color: #ffffff !important;
 }
 
-/* Publication section titles in dark mode */
-html.dark article .max-w-prose.grid > .font-bold.text-2xl {
+/* Publication section titles and contents in dark mode */
+html.dark article .max-w-prose.grid,
+html.dark article .max-w-prose.grid > *,
+html.dark article .max-w-prose.grid p {
   color: #ffffff !important;
 }
