@@ -1,0 +1,38 @@
+{{ $block := . }}
+<style>
+.ai-history {max-width: 54rem; margin: 0 auto; padding: 0 1.25rem;}
+.ai-history .ai-intro {text-align:center; margin-bottom: 2.5rem;}
+.ai-history .ai-intro h1 {font-size:clamp(1.65rem,4vw,2.4rem);font-weight:700;line-height:1.25;margin-bottom:.75rem;}
+.ai-history .ai-intro p {opacity:.8;line-height:1.65;}
+.ai-history .ai-list {list-style:none; padding:0 0 0 2.1rem; margin:0 0 0 1.1rem; border-left:2px solid var(--color-primary-500,#b99a50);}
+.ai-history .ai-item {position:relative; margin:0 0 1.5rem;}
+.ai-history .ai-item:last-child {margin-bottom:0;}
+.ai-history .ai-number {position:absolute; left:-3.3rem; top:.9rem; width:2.3rem;height:2.3rem;display:grid;place-items:center;border-radius:50%;background:var(--color-primary-500,#b99a50);color:#fff;font-weight:700;font-size:.85rem;}
+.ai-history .ai-card {display:block; color:inherit; text-decoration:none; padding:1.2rem 1.4rem; border:1px solid rgba(128,128,128,.35);border-radius:.75rem;transition:box-shadow .15s,border-color .15s;}
+.ai-history .ai-card:hover,.ai-history .ai-card:focus-visible {border-color:var(--color-primary-500,#b99a50);box-shadow:0 3px 12px rgba(0,0,0,.10);}
+.ai-history .ai-card:focus-visible {outline:2px solid var(--color-primary-500,#b99a50);outline-offset:3px;}
+.ai-history .ai-period {font-size:.85rem; opacity:.8; font-weight:600;}
+.ai-history .ai-title {font-weight:700; font-size:1.25rem;line-height:1.4;margin:.25rem 0 .5rem;}
+.ai-history .ai-description {line-height:1.6;margin:0 0 .6rem;}
+.ai-history .ai-link {font-size:.9rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+@media(max-width:480px){.ai-history{padding:0 .6rem}.ai-history .ai-list{padding-left:1.45rem}.ai-history .ai-number{left:-2.5rem;width:2rem;height:2rem}.ai-history .ai-card{padding:1rem}.ai-history .ai-title{font-size:1.1rem}}
+</style>
+<section class="ai-history">
+  <div class="ai-intro">
+    <h1>{{ $block.content.title }}</h1>
+    <p>{{ $block.content.text }}</p>
+  </div>
+  <ol class="ai-list">
+    {{ range $block.content.items }}
+      <li class="ai-item">
+        <span class="ai-number" aria-hidden="true">{{ .number }}</span>
+        <a class="ai-card" href="{{ .url }}">
+          <div class="ai-period">{{ .period }}</div>
+          <h2 class="ai-title">{{ .number }}. {{ .title }}</h2>
+          <p class="ai-description">{{ .description }}</p>
+          <span class="ai-link">Explore this era →</span>
+        </a>
+      </li>
+    {{ end }}
+  </ol>
+</section>
