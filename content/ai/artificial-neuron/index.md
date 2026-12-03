@@ -1,4 +1,3 @@
-
 ---
 title: 'Artificial Neuron'
 type: landing
