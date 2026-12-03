@@ -237,3 +237,6 @@ sections:
         *Bulletin of Mathematical Biophysics*, 5, 115–133.
 
         </div>
+    design:
+      columns: '1'
+---
