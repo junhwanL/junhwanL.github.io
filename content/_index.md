@@ -57,7 +57,7 @@ sections:
 
         Throughout my research, I frequently encountered the computational challenges of Markov Chain Monte Carlo (MCMC) methods, particularly their high computational cost. While searching for more efficient approaches to Bayesian inference, I discovered Integrated Nested Laplace Approximation (INLA). This growing interest in scalable Bayesian inference eventually brought me to KAUST, where I am currently studying the mathematical structure of continuous-time structural equation models (CTSEM) to develop more efficient methods for likelihood computation.
 
-        My interests have also expanded to artificial intelligence. A course I took during graduate school sparked my curiosity about how highly complex models can achieve remarkable predictive performance, while the theoretical reasons behind their success remain an active area of research. Fascinated by these questions, I hope to pursue research that advances our understanding of AI, both theoretically and practically.
+        My interest in artificial intelligence, sparked by a graduate course, motivated me to explore potential applications of my research at KAUST in AI. This led me to Bayesian bandit models, where I noticed intriguing structural similarities to my current work. I am now exploring these connections and studying the relevant literature.
     design:
       columns: '1'
 ---
