@@ -25,7 +25,7 @@ sections:
         .ai-history .ai-header h1 { color: var(--ai-title) !important; font-size: clamp(1.75rem, 4.5vw, 2.25rem); font-weight: 700; line-height: 1.25; margin: 0 0 .65rem; text-wrap: balance; }
         .ai-history .ai-intro { color: var(--ai-muted); font-size: 1rem; margin: 0 auto; max-width: 39rem; }
         .ai-history .ai-period { color: var(--ai-accent); font-size: .86rem; font-weight: 700; letter-spacing: .02em; margin: 0 0 .35rem; }
-        .ai-history .ai-event h2 { color: var(--ai-title) !important; font-weight: 700; font-size: 1.17rem; line-height: 1.4; margin: 0 0 .4rem; }
+        .ai-history .ai-event h2 { color: var(--ai-title) !important; font-weight: 700 !important; font-size: 1.17rem; line-height: 1.4; margin: 0 0 .4rem; }
         .ai-history .ai-back { display: inline-block; margin: 0 0 1.4rem; }
         .ai-history a.ai-back, .ai-history a.ai-paper, .ai-history .ai-nav a { color: var(--ai-accent) !important; text-decoration: none; font-weight: 600; }
         .ai-history a.ai-back:hover, .ai-history a.ai-paper:hover, .ai-history .ai-nav a:hover { text-decoration: underline; text-underline-offset: .18em; }
@@ -39,7 +39,7 @@ sections:
         .ai-history .ai-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: .8rem 1.4rem; margin: 1.8rem 0 0; font-size: .9rem; }
         .ai-history .ai-clickable { position: relative; isolation: isolate; cursor: pointer; }
         .ai-history .ai-clickable:hover, .ai-history .ai-clickable:focus-within { background: var(--ai-hover); }
-        .ai-history a.ai-detail-link { color: var(--ai-title) !important; text-decoration: none !important; position: static; }
+        .ai-history a.ai-detail-link { color: var(--ai-title) !important; text-decoration: none !important; font-weight: 700 !important; position: static; }
         .ai-history a.ai-detail-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
         .ai-history .ai-clickable a.ai-paper { position: relative; z-index: 2; }
         .ai-history .ai-clickable:hover a.ai-detail-link { color: var(--ai-accent) !important; }
