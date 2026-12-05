@@ -310,6 +310,14 @@ sections:
             <p>Networks of these neurons could realize logical operations such as AND, OR and NOT. This provided a formal framework for studying neural computation. The network connections and thresholds were fixed, with no learning rule.</p>
           </section>
           <section>
+            <h2>Interactive Experiment</h2>
+            <iframe
+              src="/experiments/mp_neuron.html"
+              style="display: block; width: 100%; height: 650px; border: none;"
+              title="McCulloch–Pitts Neuron Interactive Experiment">
+            </iframe>
+          </section>
+          <section>
             <h2>Original Paper</h2>
             <p><a href="https://doi.org/10.1007/BF02478259" target="_blank" rel="noopener noreferrer">A Logical Calculus of the Ideas Immanent in Nervous Activity ↗</a></p>
             <p>McCulloch, W. S., &amp; Pitts, W. (1943). <em>Bulletin of Mathematical Biophysics</em>, 5, 115–133.</p>
