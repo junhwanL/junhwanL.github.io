@@ -68,17 +68,6 @@ sections:
             <p class="dc-note">These were research objectives and conjectures, not a list of problems solved at the conference.</p>
           </section>
           <section>
-            <h2>What Had Already Been Achieved?</h2>
-            <p>Research in several of these areas had already begun. However, the available models and systems were still limited, and many fundamental questions remained open.</p>
-            <dl class="dc-timeline">
-              <div><dt>1943</dt><dd><a href="/ai/foundations/artificial-neuron/">McCulloch–Pitts Neuron</a> — a logical model of neural computation, without a learning rule.</dd></div>
-              <div><dt>1950</dt><dd>Alan Turing proposed the imitation game as a way to evaluate machine intelligence.</dd></div>
-              <div><dt>1954</dt><dd>The Georgetown–IBM demonstration translated selected Russian sentences into English using limited vocabulary and grammatical rules.</dd></div>
-              <div><dt>1955</dt><dd>The Dartmouth proposal acknowledged partial results in neural networks and computational complexity, while emphasizing unresolved theoretical questions.</dd></div>
-            </dl>
-            <p>The Dartmouth project brought these early efforts together under a common research agenda. It did not introduce a general language model or solve human intelligence.</p>
-          </section>
-          <section>
             <h2>Original Proposal</h2>
             <p><a href="https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html" target="_blank" rel="noopener noreferrer">A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence ↗</a></p>
             <p>McCarthy, J., Minsky, M. L., Rochester, N., &amp; Shannon, C. E. (1955). Research proposal dated August 31, 1955.</p>
