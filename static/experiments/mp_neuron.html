@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>McCulloch–Pitts Neuron</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #faf6ec;
+  --text: #232b25;
+  --muted: #62695f;
+  --border: #d3cbb9;
+  --green: #38764c;
+  --red: #a34a4a;
+  --off: #9ca39a;
+  --node: #f0eee5;
+  --surface: #fffdf7;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1c2526;
+  --text: #f2f0e7;
+  --muted: #bec7bf;
+  --border: #495654;
+  --green: #9ac9a4;
+  --red: #e3a6a6;
+  --off: #7c8885;
+  --node: #283334;
+  --surface: #263132;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: transparent; color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, sans-serif;
+}
+.lab {
+  width: 100%; margin: 0; padding: clamp(12px,3vw,22px);
+  border: 1px solid var(--border); border-radius: 14px;
+  background: var(--bg);
+}
+header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+h1 { font-size: clamp(16px,3.6vw,20px); margin: 0; font-weight: 650; }
+.subtitle { color: var(--muted); font-size: 12px; margin: 3px 0 0; }
+.badge {
+  font-size: 12px; font-weight: 650; padding: 5px 10px;
+  border: 1px solid var(--border); border-radius: 100px; white-space: nowrap;
+}
+.badge.active { color: var(--green); border-color: var(--green); }
+.diagram { display: block; width: 100%; max-width: 475px; height: auto; margin: 8px auto 4px; }
+.diagram text { fill: var(--text); font-family: inherit; }
+.edge { stroke: var(--off); stroke-width: 1.5; opacity: .55; fill: none; }
+.edge.inh { stroke-dasharray: 5 4; }
+.edge.active { stroke: var(--green); stroke-width: 2.7; opacity: 1; }
+.edge.inh.active { stroke: var(--red); }
+.node { fill: var(--node); stroke: var(--off); stroke-width: 1.6; }
+.node.ex { stroke: var(--green); }
+.node.inh { stroke: var(--red); }
+.node.active { fill: var(--green); stroke: var(--green); }
+.node.inh.active { fill: var(--red); stroke: var(--red); }
+.node-text { font-weight: 650; }
+.node-text.active { fill: var(--bg); }
+.legend { display: flex; gap: 17px; flex-wrap: wrap; justify-content: center; color: var(--muted); font-size: 12px; margin: 0 0 16px; }
+.legend span::before { content: ""; display: inline-block; width: 19px; margin-right: 6px; border-top: 2px solid var(--green); vertical-align: middle; }
+.legend span.inh::before { border-top: 2px dashed var(--red); }
+.controls { display: grid; grid-template-columns: 3fr 2fr; gap: 15px; }
+.label { display: block; color: var(--muted); font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+.buttons { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.buttons.two { grid-template-columns: repeat(2, minmax(0,1fr)); }
+button {
+  padding: 9px 3px; min-height: 39px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); border-radius: 7px;
+  font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+button[aria-pressed="true"] { background: var(--green); color: var(--bg); border-color: var(--green); }
+button.inh[aria-pressed="true"] { background: var(--red); border-color: var(--red); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.threshold { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+input[type="range"] { width: 100%; accent-color: var(--green); margin: 6px 0 0; cursor: pointer; }
+.marks { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; padding: 0 5px; }
+.results { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin-top: 14px; }
+.metric { background: var(--surface); border: 1px solid var(--border); padding: 8px; border-radius: 8px; text-align: center; }
+.metric span { display: block; font-size: 11px; color: var(--muted); }
+.metric b { font-size: 21px; font-weight: 650; }
+#sumE { color: var(--green); } #sumI { color: var(--red); }
+.equation { margin: 10px 0 3px; text-align: center; font: 14px/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
+.reason { color: var(--muted); font-size: 12px; margin: 0; text-align: center; }
+@media (max-width: 420px) {
+  .controls { grid-template-columns: 1fr; gap: 10px; }
+  .lab { padding: 12px; }
+  header { align-items: flex-start; }
+  .legend { margin-bottom: 10px; }
+}
+</style>
+</head>
+<body>
+<main class="lab" id="lab">
+<header>
+  <div><h1>McCulloch–Pitts Neuron</h1><p class="subtitle">Threshold and absolute inhibition · 1943</p></div>
+  <span class="badge" id="badge" aria-live="polite">Firing</span>
+</header>
+<svg class="diagram" viewBox="0 0 420 245" role="img" aria-label="Five input nodes connected to a threshold neuron and its output">
+  <g id="edges">
+    <line class="edge" data-edge="0" x1="62" y1="30" x2="216" y2="123"/>
+    <line class="edge" data-edge="1" x1="62" y1="75" x2="216" y2="123"/>
+    <line class="edge" data-edge="2" x1="62" y1="120" x2="216" y2="123"/>
+    <line class="edge inh" data-edge="3" x1="62" y1="165" x2="216" y2="123"/>
+    <line class="edge inh" data-edge="4" x1="62" y1="210" x2="216" y2="123"/>
+    <line class="edge" data-edge="out" x1="216" y1="123" x2="370" y2="123"/>
+  </g>
+  <g text-anchor="middle" font-size="13">
+    <text x="18" y="34">x₁</text><text x="18" y="79">x₂</text>
+    <text x="18" y="124">x₃</text><text x="18" y="169">x₄</text><text x="18" y="214">x₅</text>
+    <circle class="node ex" data-node="0" cx="62" cy="30" r="17"/>
+    <circle class="node ex" data-node="1" cx="62" cy="75" r="17"/>
+    <circle class="node ex" data-node="2" cx="62" cy="120" r="17"/>
+    <circle class="node inh" data-node="3" cx="62" cy="165" r="17"/>
+    <circle class="node inh" data-node="4" cx="62" cy="210" r="17"/>
+    <text class="node-text" data-text="0" x="62" y="35">1</text>
+    <text class="node-text" data-text="1" x="62" y="80">1</text>
+    <text class="node-text" data-text="2" x="62" y="125">0</text>
+    <text class="node-text" data-text="3" x="62" y="170">0</text>
+    <text class="node-text" data-text="4" x="62" y="215">0</text>
+    <circle class="node" data-node="neuron" cx="216" cy="123" r="42"/>
+    <text class="node-text" data-text="neuron" x="216" y="117" font-size="12">Neuron</text>
+    <text class="node-text" data-text="theta" x="216" y="138" font-size="16">θ = 2</text>
+    <circle class="node" data-node="out" cx="370" cy="123" r="21"/>
+    <text class="node-text" data-text="out" x="370" y="130" font-size="20">1</text>
+    <text x="370" y="91" font-size="12">Output</text>
+  </g>
+</svg>
+<div class="legend"><span>Excitatory</span><span class="inh">Inhibitory</span></div>
+<div class="controls">
+  <div><span class="label">EXCITATORY INPUTS</span><div class="buttons">
+    <button data-input="0" type="button">x₁ = <span>1</span></button>
+    <button data-input="1" type="button">x₂ = <span>1</span></button>
+    <button data-input="2" type="button">x₃ = <span>0</span></button>
+  </div></div>
+  <div><span class="label">INHIBITORY INPUTS</span><div class="buttons two">
+    <button class="inh" data-input="3" type="button">x₄ = <span>0</span></button>
+    <button class="inh" data-input="4" type="button">x₅ = <span>0</span></button>
+  </div></div>
+</div>
+<label class="threshold" for="threshold">Activation threshold <span id="thetaLabel">θ = 2</span></label>
+<input id="threshold" type="range" min="1" max="3" value="2" step="1">
+<div class="marks"><span>1</span><span>2</span><span>3</span></div>
+<div class="results" aria-live="polite">
+  <div class="metric"><span>Excitation</span><b id="sumE">2</b></div>
+  <div class="metric"><span>Inhibition</span><b id="sumI">0</b></div>
+  <div class="metric"><span>Output</span><b id="out">1</b></div>
+</div>
+<p class="equation" id="equation"></p>
+<p class="reason" id="reason"></p>
+</main>
+<script>
+const lookup = {"1:00000":[0,0,0],"1:00001":[0,1,0],"1:00010":[0,1,0],"1:00011":[0,2,0],"1:00100":[1,0,1],"1:00101":[1,1,0],"1:00110":[1,1,0],"1:00111":[1,2,0],"1:01000":[1,0,1],"1:01001":[1,1,0],"1:01010":[1,1,0],"1:01011":[1,2,0],"1:01100":[2,0,1],"1:01101":[2,1,0],"1:01110":[2,1,0],"1:01111":[2,2,0],"1:10000":[1,0,1],"1:10001":[1,1,0],"1:10010":[1,1,0],"1:10011":[1,2,0],"1:10100":[2,0,1],"1:10101":[2,1,0],"1:10110":[2,1,0],"1:10111":[2,2,0],"1:11000":[2,0,1],"1:11001":[2,1,0],"1:11010":[2,1,0],"1:11011":[2,2,0],"1:11100":[3,0,1],"1:11101":[3,1,0],"1:11110":[3,1,0],"1:11111":[3,2,0],"2:00000":[0,0,0],"2:00001":[0,1,0],"2:00010":[0,1,0],"2:00011":[0,2,0],"2:00100":[1,0,0],"2:00101":[1,1,0],"2:00110":[1,1,0],"2:00111":[1,2,0],"2:01000":[1,0,0],"2:01001":[1,1,0],"2:01010":[1,1,0],"2:01011":[1,2,0],"2:01100":[2,0,1],"2:01101":[2,1,0],"2:01110":[2,1,0],"2:01111":[2,2,0],"2:10000":[1,0,0],"2:10001":[1,1,0],"2:10010":[1,1,0],"2:10011":[1,2,0],"2:10100":[2,0,1],"2:10101":[2,1,0],"2:10110":[2,1,0],"2:10111":[2,2,0],"2:11000":[2,0,1],"2:11001":[2,1,0],"2:11010":[2,1,0],"2:11011":[2,2,0],"2:11100":[3,0,1],"2:11101":[3,1,0],"2:11110":[3,1,0],"2:11111":[3,2,0],"3:00000":[0,0,0],"3:00001":[0,1,0],"3:00010":[0,1,0],"3:00011":[0,2,0],"3:00100":[1,0,0],"3:00101":[1,1,0],"3:00110":[1,1,0],"3:00111":[1,2,0],"3:01000":[1,0,0],"3:01001":[1,1,0],"3:01010":[1,1,0],"3:01011":[1,2,0],"3:01100":[2,0,0],"3:01101":[2,1,0],"3:01110":[2,1,0],"3:01111":[2,2,0],"3:10000":[1,0,0],"3:10001":[1,1,0],"3:10010":[1,1,0],"3:10011":[1,2,0],"3:10100":[2,0,0],"3:10101":[2,1,0],"3:10110":[2,1,0],"3:10111":[2,2,0],"3:11000":[2,0,0],"3:11001":[2,1,0],"3:11010":[2,1,0],"3:11011":[2,2,0],"3:11100":[3,0,1],"3:11101":[3,1,0],"3:11110":[3,1,0],"3:11111":[3,2,0]};
+const xs = [1,1,0,0,0];
+const byId = id => document.getElementById(id);
+const select = (attr, key) => document.querySelector('[data-' + attr + '="' + key + '"]');
+const active = (attr, key, on) => select(attr, key).classList.toggle("active", Boolean(on));
+function render() {
+  const theta = Number(byId("threshold").value);
+  const [e, i, y] = lookup[theta + ":" + xs.join("")];
+  xs.forEach((v, j) => {
+    const b = select("input",j);
+    b.setAttribute("aria-pressed", String(Boolean(v)));
+    b.querySelector("span").textContent = v;
+    select("text",j).textContent = v;
+    ["node","edge","text"].forEach(attr => active(attr,j,v));
+  });
+  select("text","theta").textContent = "θ = " + theta;
+  select("text","out").textContent = y;
+  [["node","neuron"],["node","out"],["edge","out"],["text","neuron"],["text","theta"],["text","out"]]
+    .forEach(([attr,key]) => active(attr,key,y));
+  byId("thetaLabel").textContent = "θ = " + theta;
+  byId("sumE").textContent = e;
+  byId("sumI").textContent = i;
+  byId("out").textContent = y;
+  byId("badge").textContent = y ? "Firing" : "Inactive";
+  byId("badge").classList.toggle("active", Boolean(y));
+  byId("equation").textContent = "y = 1[" + e + " ≥ " + theta + "] × 1[" + i + " = 0] = " + y;
+  byId("reason").textContent = i > 0 ? "Firing blocked by inhibition."
+    : y ? "Threshold reached with no inhibition." : "Excitation is below the threshold.";
+}
+document.querySelectorAll("[data-input]").forEach(b => {
+  b.addEventListener("click", () => {
+    const j = Number(b.dataset.input);
+    xs[j] = 1 - xs[j];
+    render();
+  });
+});
+byId("threshold").addEventListener("input", render);
+// Match the parent homepage theme, with standalone browser theme as fallback.
+const media = window.matchMedia("(prefers-color-scheme: dark)");
+function matchTheme() {
+  let dark = media.matches;
+  try {
+    if (window.parent !== window) {
+      const d = window.parent.document;
+      const elements = [d.documentElement,d.body].filter(Boolean);
+      if (elements.some(el => el.classList.contains("dark") || el.dataset.theme === "dark" || el.dataset.colorMode === "dark")) dark = true;
+      else if (elements.some(el => el.classList.contains("light") || el.dataset.theme === "light" || el.dataset.colorMode === "light")) dark = false;
+      else dark = false;
+    }
+  } catch (_) {}
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+}
+if (media.addEventListener) media.addEventListener("change", matchTheme);
+try {
+  if (window.parent !== window) {
+    const d = window.parent.document;
+    const observer = new MutationObserver(matchTheme);
+    [d.documentElement,d.body].filter(Boolean).forEach(el =>
+      observer.observe(el,{attributes:true,attributeFilter:["class","data-theme","data-color-mode"]}));
+  }
+} catch (_) {}
+// Same-origin iframe: fit the card exactly, including mobile layout.
+function fitFrame() {
+  try {
+    const frame = window.frameElement;
+    if (frame) frame.style.height = Math.ceil(byId("lab").getBoundingClientRect().height) + 2 + "px";
+  } catch (_) {}
+}
+if (window.ResizeObserver) new ResizeObserver(fitFrame).observe(byId("lab"));
+window.addEventListener("load",fitFrame);
+matchTheme();
+render();
+fitFrame();
+</script>
+</body>
+</html>
