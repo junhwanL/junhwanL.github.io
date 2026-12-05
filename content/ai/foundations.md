@@ -75,10 +75,10 @@ sections:
                 <a class="ai-paper" href="https://doi.org/10.1093/mind/LIX.236.433" target="_blank" rel="noopener noreferrer">Computing Machinery and Intelligence ↗</a>
               </div>
             </article>
-            <article class="ai-event">
+            <article class="ai-event ai-clickable">
               <div class="ai-year">1956</div>
               <div>
-                <h2>Dartmouth Conference</h2>
+                <h2><a class="ai-detail-link" href="/ai/foundations/dartmouth-conference/">Dartmouth Conference</a></h2>
                 <div class="ai-authors">John McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon</div>
                 <p>Helped establish artificial intelligence as a distinct research field.</p>
                 <a class="ai-paper" href="https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html" target="_blank" rel="noopener noreferrer">Dartmouth Proposal (1955) ↗</a>
