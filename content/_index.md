@@ -55,7 +55,7 @@ sections:
 
         To deepen my mathematical knowledge, I pursued a master's degree in Mathematical Sciences at KAIST, where I continued studying mathematics alongside statistical research. During this time, I became interested in environmental epidemiology and explored the limitations of conventional two-stage methods for small-area estimation. This motivated me to investigate Bayesian hierarchical models as an alternative, leading to my master's thesis comparing the performance of these approaches.
 
-        Throughout my research, I frequently encountered the computational challenges of Markov Chain Monte Carlo (MCMC) methods, particularly their high computational cost. While searching for more efficient approaches to Bayesian inference, I discovered Integrated Nested Laplace Approximation (INLA). This growing interest in scalable Bayesian inference led me to KAUST, where I investigated the mathematical structure of continuous-time structural equation models (CTSEM) and developed more efficient methods for likelihood computation.
+        Throughout my research, I frequently encountered the computational challenges of Markov Chain Monte Carlo (MCMC) methods, particularly their high computational cost. While searching for more efficient approaches to Bayesian inference, I discovered Integrated Nested Laplace Approximation (INLA). This growing interest in scalable Bayesian inference led me to join the research group of Professor Håvard Rue, one of the original developers of INLA, at KAUST. There, I investigated the mathematical structure of continuous-time structural equation models (CTSEM) and developed more efficient methods for likelihood computation.
     design:
       columns: '1'
 ---
