@@ -15,15 +15,13 @@ status:
   icon: ""
 role: Research Intern
 bio: |
-  I am currently a visiting research student at King Abdullah University of Science and Technology (KAUST), 
-  working with Professor Håvard Rue and Research Specialist Haziq Jamil in the Bayesian Computational Statistics 
-  and Modeling (BAYESCOMP) research group. My current research focuses on scalable Bayesian inference 
-  for continuous-time structural equation models.
-
-  I received my M.S. in Mathematical Sciences from the Korea Advanced Institute of Science and Technology (KAIST) 
-  in August 2026, under the supervision of Professor Yeonseung Chung. My master's research focused on 
-  Bayesian hierarchical modeling and small-area estimation. Prior to that, I earned my B.S. in Statistics from 
-  Hankuk University of Foreign Studies (HUFS).
+  From September to December 2026, I was a visiting research student at King Abdullah University of Science and Technology (KAUST), 
+  where I worked with Professor Håvard Rue and Research Specialist Haziq Jamil in the Bayesian Computational Statistics and Modeling 
+  (BAYESCOMP) research group. My research focused on scalable Bayesian inference for continuous-time structural equation models.
+  
+  I received my M.S. in Mathematical Sciences from the Korea Advanced Institute of Science and Technology (KAIST) in August 2026, 
+  under the supervision of Professor Yeonseung Chung. My master’s research focused on Bayesian hierarchical modeling and 
+  small-area estimation. Prior to that, I earned my B.S. in Statistics from Hankuk University of Foreign Studies (HUFS).
 
 affiliations:
   - name: BAYESCOMP, CEMSE, KAUST
