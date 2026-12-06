@@ -55,9 +55,7 @@ sections:
 
         To deepen my mathematical knowledge, I pursued a master's degree in Mathematical Sciences at KAIST, where I continued studying mathematics alongside statistical research. During this time, I became interested in environmental epidemiology and explored the limitations of conventional two-stage methods for small-area estimation. This motivated me to investigate Bayesian hierarchical models as an alternative, leading to my master's thesis comparing the performance of these approaches.
 
-        Throughout my research, I frequently encountered the computational challenges of Markov Chain Monte Carlo (MCMC) methods, particularly their high computational cost. While searching for more efficient approaches to Bayesian inference, I discovered Integrated Nested Laplace Approximation (INLA). This growing interest in scalable Bayesian inference eventually brought me to KAUST, where I am currently studying the mathematical structure of continuous-time structural equation models (CTSEM) to develop more efficient methods for likelihood computation.
-
-        My interest in artificial intelligence, sparked by a graduate course, motivated me to explore potential applications of my research at KAUST in AI. This led me to Bayesian bandit models, where I noticed intriguing structural similarities to my current work. I am now exploring these connections and studying the relevant literature.
+        Throughout my research, I frequently encountered the computational challenges of Markov Chain Monte Carlo (MCMC) methods, particularly their high computational cost. While searching for more efficient approaches to Bayesian inference, I discovered Integrated Nested Laplace Approximation (INLA). This growing interest in scalable Bayesian inference led me to KAUST, where I investigated the mathematical structure of continuous-time structural equation models (CTSEM) and developed more efficient methods for likelihood computation.
     design:
       columns: '1'
 ---
