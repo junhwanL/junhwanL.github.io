@@ -30,3 +30,7 @@ main:
   - name: AI
     url: /ai/
     weight: 80
+
+  - name: Math
+    url: /math/
+    weight: 90
