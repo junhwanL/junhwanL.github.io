@@ -83,7 +83,6 @@ $$
 The advantage becomes clearer with repeated multiplication:
 
 $$
-
 A^k=V\Lambda^kV^{-1}.
 $$
 
