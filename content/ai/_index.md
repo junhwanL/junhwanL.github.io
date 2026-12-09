@@ -87,7 +87,7 @@ sections:
         <div class="ai-history">
           <header class="ai-header">
             <h1>The Evolution of Artificial Intelligence</h1>
-            <p class="ai-intro">A historical journey through the ideas, algorithms, and discoveries that shaped artificial intelligence.</p>
+            <p class="ai-intro">A historical journey through the ideas, algorithms, and discoveries that shaped ai.</p>
           </header>
           <div class="ai-timeline">
             <div class="ai-entry">
