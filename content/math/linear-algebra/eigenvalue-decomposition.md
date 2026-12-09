@@ -88,9 +88,9 @@ $$
 
 ## Repeated Eigenvalues and Diagonalizability
 
-An $n\times n$ matrix $A$ is **diagonalizable** if it has $n$ linearly independent eigenvectors. Eigenvectors associated with distinct eigenvalues are linearly independent, so $n$ distinct eigenvalues guarantee diagonalizability. When an eigenvalue is repeated, we need to determine the dimension of its eigenspace.
+An $n\times n$ matrix $A$ is diagonalizable if it has $n$ linearly independent eigenvectors. Eigenvectors associated with distinct eigenvalues are linearly independent, so $n$ distinct eigenvalues guarantee diagonalizability. When an eigenvalue is repeated, we need to determine the dimension of its eigenspace.
 
-The **algebraic multiplicity** of an eigenvalue $\lambda$ is its multiplicity as a root of the characteristic polynomial. Its **geometric multiplicity** is the dimension of the eigenspace $\ker(A-\lambda I)$. To compute this dimension, row-reduce $A-\lambda I$ and count the free variables in $(A-\lambda I)v=0$. Equivalently, the rank–nullity theorem gives
+The algebraic multiplicity of an eigenvalue $\lambda$ is its multiplicity as a root of the characteristic polynomial. Its geometric multiplicity is the dimension of the eigenspace $\ker(A-\lambda I)$. To compute this dimension, row-reduce $A-\lambda I$ and count the free variables in $(A-\lambda I)v=0$. Equivalently, the rank–nullity theorem gives
 
 $$
 \dim\ker(A-\lambda I) = n-\operatorname{rank}(A-\lambda I).
@@ -121,7 +121,7 @@ For $B$, we can choose $(1,0)^\top$ and $(0,1)^\top$ as the columns of $V$. Thes
 
 For $C$, every eigenvector lies on the $x$-axis. Any two eigenvectors satisfy the same column identity $CV=V\Lambda$, but the resulting $V$ is singular. Hence $C$ has no decomposition of the form $C=V\Lambda V^{-1}$.
 
-In general, if the characteristic polynomial splits into linear factors over the chosen field, **a matrix is diagonalizable if and only if the geometric and algebraic multiplicities agree for every eigenvalue**.
+In general, if the characteristic polynomial splits into linear factors over the chosen field, a matrix is diagonalizable if and only if the geometric and algebraic multiplicities agree for every eigenvalue.
 
 ## Application: Matrix Powers
 
