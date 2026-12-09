@@ -80,12 +80,6 @@ $$
 A=V\Lambda V^{-1}.
 $$
 
-The advantage becomes clearer with repeated multiplication:
-
-$$
-A^k=V\Lambda^kV^{-1}.
-$$
-
 ## Repeated Eigenvalues and Diagonalizability
 
 An $n\times n$ matrix $A$ is diagonalizable if it has $n$ linearly independent eigenvectors. Eigenvectors associated with distinct eigenvalues are linearly independent, so $n$ distinct eigenvalues guarantee diagonalizability. When an eigenvalue is repeated, we need to determine the dimension of its eigenspace.
