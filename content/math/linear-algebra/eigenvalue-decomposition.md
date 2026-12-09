@@ -1,6 +1,6 @@
 ---
 title: "Eigenvalue Decomposition"
-description: "When can we choose a basis in which a linear transformation acts by scaling each coordinate independently?"
+description: "In an eigenvector basis, a matrix acts by scaling each coordinate independently, making its powers easy to compute."
 weight: 10
 math: true
 toc: false
