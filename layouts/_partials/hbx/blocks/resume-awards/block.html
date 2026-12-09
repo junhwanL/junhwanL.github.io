@@ -86,7 +86,7 @@
 <div class="w-full flex flex-col gap-6">
 {{ if gt (len $awards) 0 }}
 {{ range $idx, $award := sort $awards "date_sort" "desc" }}
-<div class="w-full p-6 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
+<div class="w-full p-6 bg-[#faf6ec] border border-[#d3cbb9] rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
   {{- $icon := index $award "icon" }}
   {{ $award_url := index $award "url" }}
   {{ $award_link := "" }}
