@@ -42,9 +42,9 @@ $$
 Q^\top A Q=T=\begin{pmatrix}2&2\\0&2\end{pmatrix}.
 $$
 
-The **zero below the diagonal** means that a vector on the first axis stays on that axis. The **2 above the diagonal** tells us how much of the first direction appears when we transform $q_2$.
+The zero below the diagonal means that a vector on the first axis stays on that axis. The 2 above the diagonal tells us how much of the first direction appears when we transform $q_2$.
 
-In these coordinates, $T$ sends $(a,b)$ to $(2a+2b,2b)$. Picture a unit square aligned with the new axes. Doubling both coordinates gives a larger square. Sliding its top edge two units along the first axis turns it into a parallelogram. This sliding motion is a **shear**.
+In these coordinates, $T$ sends $(a,b)$ to $(2a+2b,2b)$. Picture a unit square aligned with the new axes. Doubling both coordinates gives a larger square. Sliding its top edge two units along the first axis turns it into a parallelogram. This sliding motion is a shear.
 
 ## From orthogonal to unitary matrices
 
@@ -56,7 +56,7 @@ $$
 x^\top x=1+i^2=0.
 $$
 
-A nonzero vector should have positive length. We fix this by taking the **complex conjugate** of each entry in the first factor. Conjugation changes $a+bi$ to $a-bi$. Conjugating and then transposing gives the **conjugate transpose**, written $x^*$.
+A nonzero vector should have positive length. We fix this by taking the complex conjugate of each entry in the first factor. Conjugation changes $a+bi$ to $a-bi$. Conjugating and then transposing gives the conjugate transpose, written $x^*$.
 
 $$
 x^*=\begin{pmatrix}1&-i\end{pmatrix},
@@ -64,7 +64,7 @@ x^*=\begin{pmatrix}1&-i\end{pmatrix},
 x^*x=1+(-i)i=2.
 $$
 
-The same rule applies to matrices, so $Q^*=\overline{Q}^{\,\top}$. A square matrix $Q$ is **unitary** if
+The same rule applies to matrices, so $Q^*=\overline{Q}^{\,\top}$. A square matrix $Q$ is unitary if
 
 $$
 Q^*Q=I,\qquad\text{or equivalently}\qquad Q^{-1}=Q^*.
@@ -82,7 +82,7 @@ For real entries, conjugation changes nothing. We recover the familiar condition
 
 ## The Schur decomposition
 
-Every square matrix $A\in\mathbb{C}^{n\times n}$ admits a **Schur decomposition**
+Every square matrix $A\in\mathbb{C}^{n\times n}$ admits a Schur decomposition
 
 $$
 \boxed{A=QTQ^*},
