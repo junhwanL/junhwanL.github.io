@@ -12,7 +12,7 @@ Multiplying a complex number by $2i=2e^{i\pi/2}$ doubles its distance from the o
 
 ## Polar decomposition
 
-Every real square matrix $A\in\mathbb{R}^{n\times n}$ admits a **polar decomposition**
+Every real square matrix $A\in\mathbb{R}^{n\times n}$ admits a polar decomposition
 
 $$
 A=QP,
@@ -40,7 +40,7 @@ $$
 Pv_i=\sigma_i v_i.
 $$
 
-The direction $v_i$ tells us **where** the scaling acts, and the singular value $\sigma_i$ tells us **by how much**.
+The direction $v_i$ tells us where the scaling acts, and the singular value $\sigma_i$ tells us by how much.
 
 In the plane, $P$ maps the unit circle to an ellipse with semiaxis lengths $\sigma_1$ and $\sigma_2$. If one singular value vanishes, the ellipse collapses to a line segment. If both vanish, it collapses to the origin.
 
@@ -54,8 +54,7 @@ $$
 \begin{pmatrix}0&-1\\2&0\end{pmatrix}
 =
 \underbrace{\begin{pmatrix}0&-1\\1&0\end{pmatrix}}_{Q}
-\underbrace{\begin{pmatrix}2&0\\0&1\end{pmatrix}}_{P}.
-$$
+\underbrace{\begin{pmatrix}2&0\\0&1\end{pmatrix}}_{P}.$$
 
 Here the stretch axes coincide with the coordinate axes. Follow a point on the unit circle through both steps.
 
