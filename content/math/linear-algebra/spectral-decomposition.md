@@ -10,7 +10,7 @@ toc: false
 
 In [Eigenvalue Decomposition](/math/linear-algebra/eigenvalue-decomposition/), we used the eigenvectors $(1,0)^\top$ and $(-1,1)^\top$ to describe a transformation of the plane. They form a basis, but their dot product is $-1$. The two directions are not perpendicular.
 
-When can we choose an **orthonormal basis of eigenvectors**? Such a basis makes it easy to find the coordinates of any vector $x$. Its coordinate along each unit eigenvector $q_i$ is simply the dot product $q_i^\top x$.
+When can we choose an orthonormal basis of eigenvectors? Such a basis makes it easy to find the coordinates of any vector $x$. Its coordinate along each unit eigenvector $q_i$ is simply the dot product $q_i^\top x$.
 
 ## The spectral theorem
 
