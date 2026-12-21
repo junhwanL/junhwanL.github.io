@@ -34,7 +34,7 @@ links:
     label: GitHub
 
 interests:
-  - Artificial Intelligene
+  - Artificial Intelligence
   - Multi-Armed Bandits
   - Scalable Bayesian Inference
   - Small Area Estimation
@@ -130,7 +130,7 @@ languages:
     level: 3.5
     label: TOEFL 110/120
   - name: Arabic
-    level: 1
+    level: 0.5
     label: Basic
 
 awards:
