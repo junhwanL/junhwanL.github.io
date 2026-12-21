@@ -78,13 +78,7 @@ ctsem_raw_names <- c(
   "u11", "u21", "u22"
 )
 
-init <- setNames(
-  rep(0, length(ctsem_raw_names)),
-  ctsem_raw_names
-)
-
-init[c("g11", "g22", "u11", "u22", "sd1", "sd2")] <- -1
-init[c("nu1", "nu2")] <- colMeans(data[c("y1", "y2")], na.rm = TRUE) / 10
+init <- setNames(rep(0, length(ctsem_raw_names)), ctsem_raw_names)
 ```
 
 ### Bayesian Inference via NUTS
@@ -114,10 +108,7 @@ fit_time <- system.time({
 ### Results
 
 ```r
-cat(sprintf(
-  "Elapsed time: %.2f seconds\n",
-  fit_time[["elapsed"]]
-))
+cat(sprintf("Elapsed time: %.2f seconds\n", fit_time[["elapsed"]]))
 
 summary(fit_ctsem)
 ```
