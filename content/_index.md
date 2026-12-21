@@ -53,9 +53,11 @@ sections:
         </style>
         My academic journey began with a major in Statistics, where I explored a wide range of statistical methods. While deriving mathematical formulations of statistical models, I became increasingly interested in the mathematics underlying them. This led me to pursue a minor in Mathematics, where topology became my favorite subject. Hoping to connect my interests in statistics and topology, I chose Topological Data Analysis (TDA) as the topic of my undergraduate thesis.
 
-        To deepen my mathematical knowledge, I pursued a master's degree in Mathematical Sciences at KAIST, where I continued studying mathematics alongside statistical research. During this time, I became interested in environmental epidemiology and explored the limitations of conventional two-stage methods for small-area estimation. This motivated me to investigate Bayesian hierarchical models as an alternative, leading to my master's thesis comparing the performance of these approaches.
+        To deepen my mathematical knowledge, I pursued a master’s degree in Mathematical Sciences at KAIST, where I continued studying mathematics alongside statistical research. For my master’s thesis, I conducted a simulation study comparing two-stage meta-analytic methods and Bayesian hierarchical models for small-area estimation, using Markov Chain Monte Carlo (MCMC) for posterior inference.
 
-        During my master’s research, I became increasingly interested in overcoming the computational limitations of Markov Chain Monte Carlo (MCMC) methods. This led me to discover Integrated Nested Laplace Approximation (INLA) and subsequently join the research group of Professor Håvard Rue, one of its original developers, at KAUST. Under the guidance of Research Specialist Haziq Jamil, I explored the mathematical structure of continuous-time structural equation models (CTSEM) to develop efficient methods for Bayesian inference.
+        My experience with MCMC methods led me to explore the computational challenges of Bayesian inference. While searching for more efficient alternatives, I discovered Integrated Nested Laplace Approximation (INLA) and subsequently joined the research group of Professor Håvard Rue, one of its original developers, at KAUST. Under the guidance of Research Specialist Haziq Jamil, I investigated the mathematical structure of continuous-time structural equation models (CTSEM) to develop efficient methods for Bayesian inference.
+
+    
     design:
       columns: '1'
 ---
