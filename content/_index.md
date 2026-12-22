@@ -55,7 +55,7 @@ sections:
 
         To deepen my mathematical knowledge, I pursued a master’s degree in Mathematical Sciences at KAIST, where I continued studying mathematics alongside statistical research. For my master’s thesis, I conducted a simulation study comparing two-stage meta-analytic methods and Bayesian hierarchical models for small-area estimation, using Markov Chain Monte Carlo (MCMC) for posterior inference.
 
-        My experience with MCMC methods led me to explore the computational challenges of Bayesian inference. While searching for more efficient alternatives, I discovered Integrated Nested Laplace Approximation (INLA) and subsequently joined the research group of Professor Håvard Rue, one of its original developers, at KAUST. I was fortunate to work under the guidance of Research Specialist Haziq Jamil in investigating the mathematical structure of continuous-time structural equation models (CTSEM) to develop efficient methods for Bayesian inference.
+        My experience with MCMC methods led me to explore the computational challenges of Bayesian inference. While searching for more efficient alternatives, I discovered Integrated Nested Laplace Approximation (INLA) and subsequently joined the research group of Professor Håvard Rue, one of its original developers, at KAUST. I was fortunate to work under the guidance of the group's Research Specialist Haziq Jamil in investigating the mathematical structure of continuous-time structural equation models (CTSEM) to develop efficient methods for Bayesian inference.
 
     
     design:
